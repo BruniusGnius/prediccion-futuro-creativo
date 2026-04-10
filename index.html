@@ -1,0 +1,493 @@
+<!--
+CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+PALETTE NAME: Cyber-Neon Horizon
+PLAN SUMMARY: 
+1. Introduction: Overview of the shift from technical creation to conceptual management.
+2. The AI Boom (2020-2026): Data mapping cost reduction and adaptability of AI to creative tasks.
+3. The 3-Year Prediction (2029): Validating the 1-minute commercial in 1 hour via an HTML/CSS workflow diagram.
+4. The Agency Evolution: Analyzing the new division of labor (Tech/Data vs. Interpreters vs. Concept Leaders).
+5. La Frontera Creativa (2026-2036): Visualizing the 15-year horizon, from the "Stark Effect" to "Streaming Mental".
+6. The Sensory Economy: Breaking down the future market and the Neuro-Pulse Creative Group model.
+VIZ CHOICES:
+- Cost Trend -> Goal: Change -> Line Chart (Chart.js) -> Shows drastic drop in production costs (No SVG).
+- Task Adaptability -> Goal: Compare/Relationships -> Radar Chart (Chart.js) -> Shows AI encroaching on human tasks (No SVG).
+- Agency Roles -> Goal: Compare/Composition -> Doughnut Chart (Chart.js) -> Shows the new structure of creative agencies (No SVG).
+- 1-Hour Workflow -> Goal: Organize/Process -> HTML/CSS Grid Flow -> Shows the rapid sequence of creation (No SVG, No Mermaid).
+- Timeline 2026-2036 -> Goal: Change/Organize -> HTML/CSS Timeline -> Maps the long-term hypothesis (No SVG, No Mermaid).
+- Market Stratification -> Goal: Compare -> Stacked Bar Chart (Chart.js) -> Shows the division of the sensory economy (No SVG).
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Frontera Creativa: Evolución IA (2026–2036)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#0B0C10',
+                            card: '#1F2833',
+                            cyan: '#66FCF1',
+                            teal: '#45A29E',
+                            pink: '#FF007F',
+                            text: '#C5C6C7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0C10;
+            color: #C5C6C7;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .glass-card {
+            background: rgba(31, 40, 51, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 252, 241, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+        }
+        .text-glow-pink {
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <header class="w-full py-16 px-6 text-center border-b border-cyber-teal border-opacity-30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-cyber-cyan/10 to-transparent z-0"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">LA FRONTERA <span class="text-cyber-cyan text-glow">CREATIVA</span></h1>
+            <h2 class="text-xl md:text-2xl text-cyber-teal mb-6 font-mono">2026 &mdash; 2036</h2>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                Mapeo de la metamorfosis tecnológica: Del dominio técnico a la gestión de realidades proyectadas. La era del "Contenido Neurológico" y la reestructuración del ecosistema publicitario.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <section id="ai-boom">
+            <div class="mb-8 text-center md:text-left">
+                <h3 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyber-pink pl-4">1. La Aceleración Tecnológica (2020-2026)</h3>
+                <p class="text-lg text-gray-400">
+                    En el último lustro, la Inteligencia Artificial ha democratizado la producción a una velocidad sin precedentes. Los costos de generación de contenido hiperrealista han caído en picada, mientras que la adaptabilidad de los modelos a tareas cognitivas y creativas humanas ha crecido exponencialmente.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6 shadow-2xl">
+                    <h4 class="text-xl font-semibold text-cyber-cyan mb-2 text-center">Costo Producción: 1 Min. Video Premium</h4>
+                    <p class="text-sm text-gray-400 text-center mb-6">Desplome de costos democratizando el acceso a la alta fidelidad.</p>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 shadow-2xl">
+                    <h4 class="text-xl font-semibold text-cyber-pink mb-2 text-center">Adaptabilidad a Tareas Humanas</h4>
+                    <p class="text-sm text-gray-400 text-center mb-6">Comparativa de autonomía algorítmica (2022 vs 2026).</p>
+                    <div class="chart-container">
+                        <canvas id="adaptabilityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="three-year-prediction">
+            <div class="mb-8 text-center md:text-left">
+                <h3 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyber-cyan pl-4">2. Hipótesis a 3 Años (2029): El Comercial de 1 Hora</h3>
+                <p class="text-lg text-gray-400">
+                    <strong>Pregunta:</strong> ¿Podrá una persona crear un comercial de 1 minuto en 1 hora en 3 años?<br>
+                    <strong>Respuesta:</strong> Absolutamente SÍ. La convergencia de IAs orquestadoras multimodales permitirá un flujo de trabajo continuo, eliminando los cuellos de botella de renderizado, búsqueda de assets y edición manual. El humano operará como un "Director de Orquesta".
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                <h4 class="text-2xl font-bold text-center text-white mb-8">Flujo "Efecto Stark": 60 Minutos a Producción</h4>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    
+                    <div class="bg-cyber-card border border-cyber-teal p-4 rounded-xl text-center flex-1 w-full">
+                        <div class="text-4xl mb-2">🧠</div>
+                        <h5 class="text-cyber-cyan font-bold mb-1">Minuto 0-10</h5>
+                        <p class="text-sm">Prompting Conceptual & Storyboard Automático.</p>
+                    </div>
+                    <div class="text-cyber-teal text-2xl font-bold hidden md:block">&#10132;</div>
+                    <div class="text-cyber-teal text-2xl font-bold md:hidden">&#8595;</div>
+
+                    <div class="bg-cyber-card border border-cyber-teal p-4 rounded-xl text-center flex-1 w-full">
+                        <div class="text-4xl mb-2">🎬</div>
+                        <h5 class="text-cyber-cyan font-bold mb-1">Minuto 10-35</h5>
+                        <p class="text-sm">Generación de Video Base (Modelos Auto-regresivos).</p>
+                    </div>
+                    <div class="text-cyber-teal text-2xl font-bold hidden md:block">&#10132;</div>
+                    <div class="text-cyber-teal text-2xl font-bold md:hidden">&#8595;</div>
+
+                    <div class="bg-cyber-card border border-cyber-teal p-4 rounded-xl text-center flex-1 w-full">
+                        <div class="text-4xl mb-2">🎵</div>
+                        <h5 class="text-cyber-cyan font-bold mb-1">Minuto 35-45</h5>
+                        <p class="text-sm">Sintetización de Audio, Voz en Off y SFX reactivos al video.</p>
+                    </div>
+                    <div class="text-cyber-teal text-2xl font-bold hidden md:block">&#10132;</div>
+                    <div class="text-cyber-teal text-2xl font-bold md:hidden">&#8595;</div>
+
+                    <div class="bg-cyber-card border border-cyber-pink p-4 rounded-xl text-center flex-1 w-full transform scale-105">
+                        <div class="text-4xl mb-2">🚀</div>
+                        <h5 class="text-cyber-pink font-bold mb-1">Minuto 45-60</h5>
+                        <p class="text-sm text-white">Ensamblaje, Etiquetado de Origen (Reality Check) y Exportación.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="agency-evolution">
+            <div class="mb-8 text-center md:text-left">
+                <h3 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyber-pink pl-4">3. La Mutación de la Agencia Creativa</h3>
+                <p class="text-lg text-gray-400">
+                    Tu hipótesis es correcta. El modelo tradicional de copywriter/director de arte/editor desaparece. La agencia se fractura en un espectro binario con una capa de traducción en el medio: <strong>Líderes de Emoción (Conceptuales)</strong> en un extremo, <strong>Orquestadores de Datos (Técnicos)</strong> en el otro, y los <strong>Intérpretes IA</strong> conectando ambos mundos.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 shadow-2xl flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/2 chart-container">
+                    <canvas id="agencyChart"></canvas>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <div class="border-l-2 border-cyber-pink pl-4">
+                        <h5 class="text-xl font-bold text-white mb-1">Líderes de Experiencia Sensorial</h5>
+                        <p class="text-sm text-gray-400">Antiguos Directores Creativos. Su enfoque es 100% el comportamiento humano, la intuición, los sentimientos y las decisiones conceptuales. No tocan herramientas técnicas.</p>
+                    </div>
+                    <div class="border-l-2 border-cyber-cyan pl-4">
+                        <h5 class="text-xl font-bold text-white mb-1">Los Intérpretes (Traductores IA)</h5>
+                        <p class="text-sm text-gray-400">El puente. Entienden la psique humana y saben exactamente cómo estructurar prompts arquitectónicos complejos para que la "IA Global" orqueste el sentimiento deseado.</p>
+                    </div>
+                    <div class="border-l-2 border-cyber-teal pl-4">
+                        <h5 class="text-xl font-bold text-white mb-1">Especialistas en Datos & Gobernanza</h5>
+                        <p class="text-sm text-gray-400">Antiguo departamento de TI/Data. Analizan predicciones de algoritmos, micro-segmentación y operan la infraestructura de "Reality Checkers" y firewalls de distribución.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="15-year-horizon">
+            <div class="mb-12 text-center">
+                <h3 class="text-4xl font-bold text-white mb-4 tracking-wider">LA FRONTERA CREATIVA (2026-2036)</h3>
+                <p class="text-xl text-cyber-cyan font-mono">Documento Estratégico: La Era del Contenido Neurológico</p>
+            </div>
+
+            <div class="space-y-4">
+                
+                <div class="glass-card rounded-xl p-6 border-l-8 border-cyber-teal flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/4">
+                        <h4 class="text-2xl font-bold text-white">2026 - 2029</h4>
+                        <span class="text-cyber-teal font-mono text-sm uppercase tracking-widest">Era de la Gestión</span>
+                    </div>
+                    <div class="md:w-3/4">
+                        <ul class="list-none space-y-3">
+                            <li><strong class="text-cyber-cyan">&#8226; El Efecto Stark:</strong> Interfaz gestual y verbal (HUDs). El teclado es obsoleto. Operación de IAs Directoras.</li>
+                            <li><strong class="text-cyber-cyan">&#8226; Reality Checkers:</strong> Etiquetas criptográficas obligatorias ante la saturación de hiperrealismo. Lo "bien hecho" ya no tiene valor diferencial.</li>
+                            <li><strong class="text-cyber-cyan">&#8226; Slow Creation:</strong> El nuevo lujo. Procesos humanos deliberadamente lentos y con "errores con alma" cotizan como producto premium.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border-l-8 border-cyber-cyan flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/4">
+                        <h4 class="text-2xl font-bold text-white">2030 - 2033</h4>
+                        <span class="text-cyber-cyan font-mono text-sm uppercase tracking-widest">Protocolos de Conciencia</span>
+                    </div>
+                    <div class="md:w-3/4">
+                        <ul class="list-none space-y-3">
+                            <li><strong class="text-cyber-cyan">&#8226; Streaming de la Imaginación:</strong> Eliminación de pantallas. La Antena Viva emite flujos de pensamiento directo a la corteza cerebral.</li>
+                            <li><strong class="text-cyber-cyan">&#8226; El Archivo Biográfico:</strong> El oro es el banco de experiencias empíricas del creador. La técnica no importa, importa la claridad mental para proyectar un éxtasis real.</li>
+                            <li><strong class="text-cyber-cyan">&#8226; P.C.C. (Cognitive Handshake):</strong> Protocolos biométricos de acceso mental. Niveles: Solo Yo, Broadcast filtrado por IA, e Incógnito (memoria efímera).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 border-l-8 border-cyber-pink flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/4">
+                        <h4 class="text-2xl font-bold text-white">2034 - 2036</h4>
+                        <span class="text-cyber-pink font-mono text-sm uppercase tracking-widest">Biologización del Estímulo</span>
+                    </div>
+                    <div class="md:w-3/4">
+                        <ul class="list-none space-y-3">
+                            <li><strong class="text-cyber-pink">&#8226; Economía del Objeto Sensorial:</strong> No se poseen productos, se asimilan secuencias de dopamina. Nutrición dividida: Sustento Basal (sobrevivencia gris) vs. Gastronomía Neuro-Sintetizada.</li>
+                            <li><strong class="text-cyber-pink">&#8226; Publicidad de Infiltración Orgánica:</strong> Acceso biométrico. La publicidad se siente como una epifanía límbica, induciendo sabores o necesidades fisiológicas reales para forzar la venta.</li>
+                            <li><strong class="text-cyber-pink">&#8226; Burbuja Cognitiva:</strong> Epidemia de rechazo al mundo físico y depresión por agotamiento de receptores de dopamina. Presencia remota total.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sensory-economy">
+            <div class="mb-8 text-center md:text-left">
+                <h3 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyber-cyan pl-4">4. La Nueva División de Mercados (2036)</h3>
+                <p class="text-lg text-gray-400">
+                    Gobernado por la "IA de Castas", el mercado aniquila a la clase media. La estratificación se basará en el permiso neurológico para experimentar placer. En este contexto nace <strong>Neuro-Pulse Creative Group</strong>, diseñando no campañas, sino "Implantación de Deseos".
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="glass-card rounded-2xl p-6 shadow-2xl">
+                    <h4 class="text-xl font-semibold text-white mb-2 text-center">Estratificación del Acceso Sensorial</h4>
+                    <p class="text-sm text-gray-400 text-center mb-6">División poblacional según acceso a estímulos neuro-sintetizados.</p>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-black bg-opacity-50 p-6 rounded-xl border border-cyber-pink relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 text-4xl opacity-20">👁️</div>
+                        <h5 class="text-2xl font-bold text-cyber-pink mb-2">NEURO-PULSE CREATIVE GROUP</h5>
+                        <p class="text-sm text-gray-300 italic mb-4">"Si el cerebro lo desea, la venta ya ocurrió."</p>
+                        <ul class="text-sm text-gray-400 space-y-2">
+                            <li><strong class="text-white">Arquitectura de Necesidades:</strong> Escaneo del Cognitive Handshake para empaquetar productos como soluciones bioquímicas a vacíos emocionales.</li>
+                            <li><strong class="text-white">Copywriting Neuronal:</strong> Redacción de impulsos eléctricos. Micro-estímulos que provocan dilatación pupilar y salivación.</li>
+                            <li><strong class="text-white">Fantasmas de Marca:</strong> Presencias sintéticas amigables que habitan el flujo de conciencia del consumidor para recomendaciones orgánicas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full py-8 text-center border-t border-gray-800 mt-12 text-gray-500 text-sm">
+        <p>Proyección Estratégica Hacia la Interfaz Neuronal Directa | Mapeo de Transición 2026-2036</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 > 16) {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                } else {
+                    currentLine += ' ' + words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const costCtx = document.getElementById('costChart').getContext('2d');
+        new Chart(costCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2022', '2024', '2026'].map(wrapLabel),
+                datasets: [{
+                    label: 'Costo por Minuto USD',
+                    data: [15000, 4500, 300, 15],
+                    borderColor: '#66FCF1',
+                    backgroundColor: 'rgba(102, 252, 241, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#FF007F',
+                    pointRadius: 6,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#C5C6C7' } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: 'rgba(197, 198, 199, 0.1)' },
+                        ticks: { color: '#C5C6C7' }
+                    },
+                    x: { 
+                        grid: { color: 'rgba(197, 198, 199, 0.1)' },
+                        ticks: { color: '#C5C6C7' }
+                    }
+                }
+            }
+        });
+
+        const adaptCtx = document.getElementById('adaptabilityChart').getContext('2d');
+        new Chart(adaptCtx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Guionaje y Concepto Base',
+                    'Edición y Montaje',
+                    'VFX y Colorización',
+                    'Locución y Sonorización',
+                    'Dirección Emocional'
+                ].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Autonomía IA 2022 (%)',
+                        data: [40, 25, 15, 60, 5],
+                        borderColor: 'rgba(69, 162, 158, 0.8)',
+                        backgroundColor: 'rgba(69, 162, 158, 0.2)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Autonomía IA 2026 (%)',
+                        data: [90, 85, 75, 99, 30],
+                        borderColor: 'rgba(255, 0, 127, 0.8)',
+                        backgroundColor: 'rgba(255, 0, 127, 0.4)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#C5C6C7' } },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(197, 198, 199, 0.2)' },
+                        grid: { color: 'rgba(197, 198, 199, 0.2)' },
+                        pointLabels: { color: '#C5C6C7', font: { size: 11 } },
+                        ticks: { display: false, max: 100 }
+                    }
+                }
+            }
+        });
+
+        const agencyCtx = document.getElementById('agencyChart').getContext('2d');
+        new Chart(agencyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Líderes de Emoción (Conceptuales)',
+                    'Intérpretes IA (Traductores)',
+                    'Orquestadores de Datos (Técnicos)'
+                ].map(wrapLabel),
+                datasets: [{
+                    data: [30, 45, 25],
+                    backgroundColor: [
+                        '#FF007F',
+                        '#66FCF1',
+                        '#45A29E'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: { color: '#C5C6C7', padding: 20 }
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const marketCtx = document.getElementById('marketChart').getContext('2d');
+        new Chart(marketCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Población Total (2036)'].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Los Optimizados (Clase Premium)',
+                        data: [15],
+                        backgroundColor: '#FF007F',
+                        barPercentage: 0.5
+                    },
+                    {
+                        label: 'Clase Media (En desaparición)',
+                        data: [5],
+                        backgroundColor: '#45A29E',
+                        barPercentage: 0.5
+                    },
+                    {
+                        label: 'Los Sustentados (Commodity Basal)',
+                        data: [80],
+                        backgroundColor: '#1F2833',
+                        borderColor: '#C5C6C7',
+                        borderWidth: 1,
+                        barPercentage: 0.5
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                        max: 100,
+                        grid: { display: false },
+                        ticks: { color: '#C5C6C7', callback: function(value){return value + "%"} }
+                    },
+                    y: {
+                        stacked: true,
+                        grid: { display: false },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#C5C6C7' } },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+</html>
